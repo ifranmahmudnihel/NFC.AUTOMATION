@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Automation Hub</string>
+    <string name="status_off">Bubble: OFF</string>
+    <string name="status_on">Bubble: ON (press floating button for command box)</string>
+    <string name="start_bubble">Start popup bubble</string>
+    <string name="stop_bubble">Stop popup bubble</string>
+    <string name="grant_overlay">Grant "Display over other apps" permission, then tap Start again.</string>
+    <string name="command_hint">Type or speak a command...</string>
+    <string name="run">Run</string>
+    <string name="close">Close</string>
+    <string name="mic">Voice</string>
+    <string name="bubble_desc">Automation command bubble</string>
+    <string name="notif_channel">Automation overlay</string>
+    <string name="notif_title">Automation Hub active</string>
+    <string name="notif_text">Press the floating bubble to open the command box.</string>
+</resources>

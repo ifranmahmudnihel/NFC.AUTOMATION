@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#0F1115">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="16dp">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:text="Wireless Debugging / ADB Pairing" android:textColor="#F3F4F6" android:textSize="22sp" android:textStyle="bold"/>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+        android:textColor="#A7B0C0" android:textSize="13sp"
+        android:text="1) Tap Open Wireless Debugging. 2) Tap Pair device with pairing code. 3) Enter IP:port + code here and Pair. 4) Enter connect IP:port (from Wireless debugging screen) and Connect. This enables ADB/local automation for this device."/>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="12dp">
+        <Button android:id="@+id/btnOpenWireless" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Open Wireless Debugging" android:textAllCaps="false"/>
+        <Button android:id="@+id/btnOpenDev" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Developer Options" android:textAllCaps="false"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pairing (pairing code)" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>
+    <EditText android:id="@+id/pairHost" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pair host:port (e.g. 127.0.0.1:37123)" android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:background="#20242E" android:padding="10dp" android:layout_marginTop="6dp"/>
+    <EditText android:id="@+id/pairCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pairing code (6 digits)" android:inputType="number" android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:background="#20242E" android:padding="10dp" android:layout_marginTop="6dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnPair" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pair" android:textAllCaps="false"/>
+        <Button android:id="@+id/btnCopyPairCmd" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Copy adb pair cmd" android:textAllCaps="false"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Connect (after pairing)" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>
+    <EditText android:id="@+id/connectHost" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Connect host:port (e.g. 127.0.0.1:41567)" android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:background="#20242E" android:padding="10dp" android:layout_marginTop="6dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnConnect" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Connect" android:textAllCaps="false"/>
+        <Button android:id="@+id/btnDevices" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="adb devices" android:textAllCaps="false"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Manual adb command" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>
+    <EditText android:id="@+id/adbCmd" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="e.g. devices / shell input keyevent 3" android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:background="#20242E" android:padding="10dp" android:layout_marginTop="6dp"/>
+    <Button android:id="@+id/btnRunAdb" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Run adb command" android:textAllCaps="false"/>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Output" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>
+    <TextView android:id="@+id/pairOut" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#A7B0C0" android:textSize="12sp" android:textIsSelectable="true" android:text="Ready."/>
+</LinearLayout>
+</ScrollView>
