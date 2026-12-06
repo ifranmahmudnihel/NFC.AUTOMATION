@@ -45,12 +45,29 @@ public class OverlayService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
-        // If launched with a voice result text (from future extension), handle it.
+        AppStore.setBool(this, "bubble_enabled", true);
         if (intent != null && intent.hasExtra("prefill_command")) {
             String prefill = intent.getStringExtra("prefill_command");
             showCommandBox(prefill);
         }
         return START_STICKY;
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        // Best-effort: keep bubble alive after recents swipe (like Messenger-style bubble services)
+        try {
+            Intent restart = new Intent(getApplicationContext(), OverlayService.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                getApplicationContext().startForegroundService(restart);
+            } else {
+                getApplicationContext().startService(restart);
+            }
+            AppStore.log(this, "Service task removed -> restart requested");
+        } catch (Exception e) {
+            AppStore.log(this, "Restart failed: " + e.getMessage());
+        }
+        super.onTaskRemoved(rootIntent);
     }
 
     private void startAsForeground() {
@@ -172,7 +189,7 @@ public class OverlayService extends Service {
         final TextView result = commandView.findViewById(R.id.cmdResult);
         Button run = commandView.findViewById(R.id.btnRun);
         Button close = commandView.findViewById(R.id.btnClose);
-        Button mic = commandView.findViewById(R.id.btnMic);
+        // voice command removed by design
 
         if (prefill != null) input.setText(prefill);
 
@@ -194,20 +211,6 @@ public class OverlayService extends Service {
             @Override public void onClick(View v) { hideCommandBox(); }
         });
 
-        mic.setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
-                try {
-                    Intent vi = new Intent(android.speech.RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
-                    vi.putExtra(android.speech.RecognizerIntent.EXTRA_LANGUAGE_MODEL,
-                            android.speech.RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-                    vi.putExtra(android.speech.RecognizerIntent.EXTRA_PROMPT, "Speak your command");
-                    vi.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-                    Toast.makeText(OverlayService.this, "Tip: use your keyboard mic, or type the command.", Toast.LENGTH_SHORT).show();
-                } catch (Exception e) {
-                    Toast.makeText(OverlayService.this, "Voice not available: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                }
-            }
-        });
 
         try {
             wm.addView(commandView, commandLp);

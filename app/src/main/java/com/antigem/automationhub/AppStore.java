@@ -48,4 +48,21 @@ public class AppStore {
     public static String getRule(Context c, String key, String def) { return sp(c).getString(key, def); }
     public static boolean getBool(Context c, String key, boolean def) { return sp(c).getBoolean(key, def); }
     public static void setBool(Context c, String key, boolean v) { sp(c).edit().putBoolean(key, v).apply(); }
+
+    public static String getTheme(Context c) { return sp(c).getString("theme", "blue_black"); }
+    public static void setTheme(Context c, String theme) { sp(c).edit().putString("theme", theme).apply(); }
+
+    public static void setPendingWhatsApp(Context c, String numberDigits, String message) {
+        sp(c).edit()
+            .putString("pending_wa_number", numberDigits)
+            .putString("pending_wa_message", message == null ? "" : message)
+            .putLong("pending_wa_time", System.currentTimeMillis())
+            .apply();
+    }
+    public static String getPendingWaNumber(Context c) { return sp(c).getString("pending_wa_number", ""); }
+    public static String getPendingWaMessage(Context c) { return sp(c).getString("pending_wa_message", ""); }
+    public static long getPendingWaTime(Context c) { return sp(c).getLong("pending_wa_time", 0); }
+    public static void clearPendingWhatsApp(Context c) {
+        sp(c).edit().remove("pending_wa_number").remove("pending_wa_message").remove("pending_wa_time").apply();
+    }
 }

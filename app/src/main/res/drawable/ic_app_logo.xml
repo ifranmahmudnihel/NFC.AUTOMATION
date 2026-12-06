@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- dark/blue N.A logo (same style as floating icon) -->
+    <path android:fillColor="#0B1220" android:pathData="M10,10h88a10,10 0 0 1 10,10v68a10,10 0 0 1 -10,10H10A10,10 0 0 1 0,88V20A10,10 0 0 1 10,10z"/>
+    <path android:fillColor="#2F7BFF" android:pathData="M18,18h72a6,6 0 0 1 6,6v60a6,6 0 0 1 -6,6H18a6,6 0 0 1 -6,-6V24a6,6 0 0 1 6,-6z" android:fillAlpha="0.18"/>
+    <path android:fillColor="#2F7BFF" android:pathData="M24,76V32h8l16,24V32h8v44h-8L32,52v24z"/>
+    <path android:fillColor="#00A3FF" android:pathData="M62,70m-4,0a4,4 0 1,0 8,0a4,4 0 1,0 -8,0"/>
+    <path android:fillColor="#EEF3FF" android:pathData="M72,76l10,-44h8l10,44h-8l-2,-10H82l-2,10zM84,58h10l-5,-20z"/>
+    <path android:fillColor="#2F7BFF" android:pathData="M18,86h72v2H18z" android:fillAlpha="0.7"/>
+</vector>

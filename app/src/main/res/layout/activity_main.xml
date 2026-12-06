@@ -1,56 +1,61 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="#0F1115">
-<LinearLayout
-    android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:orientation="vertical" android:padding="20dp">
+    android:background="#070B14">
 
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Automation Hub" android:textSize="28sp" android:textStyle="bold" android:textColor="#F3F4F6"/>
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Dark automation control center" android:textSize="13sp" android:textColor="#A7B0C0"
-        android:layout_marginTop="4dp"/>
-    <TextView android:id="@+id/statusText" android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" android:text="@string/status_off" android:textColor="#34D399" android:textSize="14sp"/>
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:padding="20dp">
 
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="horizontal" android:layout_marginTop="16dp">
-        <Button android:id="@+id/btnStart" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:text="@string/start_bubble" android:textAllCaps="false"/>
-        <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
-            android:layout_marginStart="8dp" android:text="@string/stop_bubble" android:textAllCaps="false"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_app_logo" android:contentDescription="logo"/>
+            <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginStart="10dp">
+                <TextView android:id="@+id/title" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="NFC.AUTO" android:textSize="26sp" android:textStyle="bold" android:textColor="#EEF3FF"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Command box automation (blue/black)" android:textColor="#9AA8C3" android:textSize="12sp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:text="@string/status_off" android:textColor="#2F7BFF" android:textSize="13sp"/>
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:orientation="horizontal">
+            <Button android:id="@+id/btnStart" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:text="@string/start" android:textAllCaps="false" android:background="@drawable/btn_accent" android:textColor="#FFFFFF"/>
+            <Button android:id="@+id/btnStop" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:layout_marginStart="10dp" android:text="@string/stop" android:textAllCaps="false" android:background="@drawable/btn_bg" android:textColor="#EEF3FF"/>
+        </LinearLayout>
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="Command box" android:textColor="#EEF3FF" android:textStyle="bold" android:textSize="16sp"/>
+        <EditText android:id="@+id/mainInput" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:hint="@string/hint" android:minLines="2" android:gravity="top|start"
+            android:background="#121A2A" android:textColor="#EEF3FF" android:textColorHint="#7E8BA6" android:padding="12dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnRunMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Run command" android:textAllCaps="false"/>
+            <Button android:id="@+id/btnHelp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Commands" android:textAllCaps="false"/>
+        </LinearLayout>
+        <TextView android:id="@+id/mainResult" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:textColor="#9AA8C3" android:textSize="12sp" android:text="Ready." />
+
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="20dp" android:text="Setup / Features" android:textColor="#EEF3FF" android:textStyle="bold" android:textSize="16sp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnPairing" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="ADB / Wireless Pairing" android:textAllCaps="false"/>
+            <Button android:id="@+id/btnPermissions" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Permissions" android:textAllCaps="false"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnTheme" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Theme color" android:textAllCaps="false"/>
+            <Button android:id="@+id/btnLog" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Action log" android:textAllCaps="false"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+            <Button android:id="@+id/btnFeatures" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="All features / commands" android:textAllCaps="false"/>
+            <Button android:id="@+id/btnMacros" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Macros" android:textAllCaps="false"/>
+        </LinearLayout>
+
+        <TextView android:id="@+id/helpText" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:textColor="#9AA8C3" android:textSize="12sp" android:text="" />
     </LinearLayout>
-
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Quick command" android:textStyle="bold" android:textColor="#F3F4F6" android:layout_marginTop="20dp"/>
-    <EditText android:id="@+id/mainInput" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:hint="@string/command_hint" android:textColor="#F3F4F6"
-        android:textColorHint="#7B8496" android:background="#20242E" android:padding="12dp" android:minLines="2"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
-        <Button android:id="@+id/btnRunMain" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Run command" android:textAllCaps="false"/>
-        <Button android:id="@+id/btnHelp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Commands" android:textAllCaps="false"/>
-    </LinearLayout>
-    <TextView android:id="@+id/mainResult" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:textColor="#A7B0C0" android:textSize="13sp" android:text="Result will appear here."/>
-
-    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Feature center" android:textStyle="bold" android:textColor="#F3F4F6" android:layout_marginTop="22dp"/>
-
-    <Button android:id="@+id/btnPairing" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-        android:text="Wireless Debugging / ADB Pairing" android:textAllCaps="false"/>
-    <Button android:id="@+id/btnAutoReply" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-        android:text="Auto-Reply Rules (WhatsApp/SMS)" android:textAllCaps="false"/>
-    <Button android:id="@+id/btnMacros" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-        android:text="Macros / Profiles" android:textAllCaps="false"/>
-    <Button android:id="@+id/btnPermissions" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-        android:text="Permissions &amp; Setup" android:textAllCaps="false"/>
-    <Button android:id="@+id/btnLog" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-        android:text="Action Log" android:textAllCaps="false"/>
-    <Button android:id="@+id/btnFeatures" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
-        android:text="All Features List" android:textAllCaps="false"/>
-
-    <TextView android:id="@+id/helpText" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="18dp" android:textColor="#8E97A8" android:textSize="12sp" android:lineSpacingExtra="3dp"/>
-</LinearLayout>
 </ScrollView>

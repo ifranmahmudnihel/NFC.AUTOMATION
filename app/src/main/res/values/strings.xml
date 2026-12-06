@@ -1,16 +1,16 @@
 <resources>
-    <string name="app_name">Automation Hub</string>
-    <string name="status_off">Bubble: OFF</string>
-    <string name="status_on">Bubble: ON (press floating button for command box)</string>
-    <string name="start_bubble">Start popup bubble</string>
-    <string name="stop_bubble">Stop popup bubble</string>
-    <string name="grant_overlay">Grant "Display over other apps" permission, then tap Start again.</string>
-    <string name="command_hint">Type or speak a command...</string>
+    <string name="app_name">NFC.AUTO</string>
+    <string name="status_on">Popup bubble: ACTIVE (tap bubble to open command box)</string>
+    <string name="status_off">Popup bubble: OFF (grant overlay permission, then start)</string>
+    <string name="start">Start popup bubble</string>
+    <string name="stop">Stop popup bubble</string>
+    <string name="hint">Type command (e.g. massage Shiman that Ami bhalo achi)</string>
     <string name="run">Run</string>
-    <string name="close">Close</string>
-    <string name="mic">Voice</string>
-    <string name="bubble_desc">Automation command bubble</string>
-    <string name="notif_channel">Automation overlay</string>
-    <string name="notif_title">Automation Hub active</string>
-    <string name="notif_text">Press the floating bubble to open the command box.</string>
+    <string name="grant_overlay">Overlay permission needed for popup button.</string>
+    <string name="accessibility_service_description">NFC.AUTO automation: reads screen and taps buttons to execute your commands (e.g. send WhatsApp message) when you ask.</string>
+    <string name="notif_channel">NFC.AUTO bubble</string>
+    <string name="notif_title">NFC.AUTO is active</string>
+    <string name="notif_text">Tap the floating N.A bubble to open command box.</string>
+    <string name="command_hint">Type command...</string>
+    <string name="bubble_desc">NFC.AUTO command bubble</string>
 </resources>

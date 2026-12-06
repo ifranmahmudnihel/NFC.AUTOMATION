@@ -4,26 +4,24 @@
     android:orientation="vertical" android:padding="16dp" android:background="@drawable/command_bg">
 
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:text="Command Box" android:textStyle="bold" android:textSize="18sp" android:textColor="#F3F4F6"/>
+        android:text="NFC.AUTO Command Box" android:textStyle="bold" android:textSize="18sp" android:textColor="#EEF3FF"/>
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" android:text="Press Run or say/type a command. Try: play kesariya on youtube"
-        android:textSize="12sp" android:textColor="#A7B0C0"/>
+        android:layout_marginTop="4dp" android:text="Type a command and press Run. Example: massage Shiman that Ami bhalo achi"
+        android:textSize="12sp" android:textColor="#9AA8C3"/>
 
     <EditText android:id="@+id/cmdInput" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="12dp" android:hint="@string/command_hint" android:inputType="text"
-        android:minLines="2" android:gravity="top|start" android:background="#20242E"
-        android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:padding="10dp" />
+        android:layout_marginTop="12dp" android:hint="@string/hint" android:inputType="text"
+        android:minLines="2" android:gravity="top|start" android:background="#182235"
+        android:textColor="#EEF3FF" android:textColorHint="#7E8BA6" android:padding="10dp" />
 
     <TextView android:id="@+id/cmdResult" android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:layout_marginTop="8dp" android:textSize="12sp" android:textColor="#7C8CFF" android:text="" />
+        android:layout_marginTop="8dp" android:textSize="12sp" android:textColor="#2F7BFF" android:text="" />
 
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:layout_marginTop="12dp" android:orientation="horizontal">
-        <Button android:id="@+id/btnMic" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/mic" android:textAllCaps="false"/>
         <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
         <Button android:id="@+id/btnClose" android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="@string/close" android:textAllCaps="false"/>
+            android:text="Close" android:textAllCaps="false"/>
         <Button android:id="@+id/btnRun" android:layout_width="wrap_content" android:layout_height="wrap_content"
             android:layout_marginStart="8dp" android:text="@string/run" android:textAllCaps="false"/>
     </LinearLayout>
