@@ -74,6 +74,7 @@ public class MainActivity extends Activity {
             @Override public void onClick(View v) { startActivity(new Intent(MainActivity.this, ThemeActivity.class)); }
         });
 
+        maybeAutoStartBubble();
         handleIncomingIntent(getIntent());
     }
 
@@ -132,6 +133,15 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc); else startService(svc);
         updateStatus();
         Toast.makeText(this, "Bubble started. Tap N.A bubble to open command box.", Toast.LENGTH_SHORT).show();
+    }
+
+    private void maybeAutoStartBubble() {
+        if (!AppStore.getBool(this, "bubble_enabled", false)) return;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M && !Settings.canDrawOverlays(this)) return;
+        try {
+            Intent svc = new Intent(this, OverlayService.class);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(svc); else startService(svc);
+        } catch (Exception ignored) {}
     }
 
     private void updateStatus() {

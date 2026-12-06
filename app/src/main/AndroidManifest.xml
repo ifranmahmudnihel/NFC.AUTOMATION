@@ -18,10 +18,14 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Shizuku -->
+    <uses-permission android:name="moe.shizuku.manager.permission.API_V23" />
+
     <!-- Optional: allows better app discovery on some devices (sensitive; queries below preferred) -->
     <!-- <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" /> -->
 
     <queries>
+        <package android:name="moe.shizuku.privileged.api" />
         <package android:name="com.whatsapp" />
         <package android:name="com.whatsapp.w4b" />
         <package android:name="com.google.android.youtube" />
@@ -84,6 +88,16 @@
                 android:value="User-invoked floating automation command bubble and command box overlay." />
         </service>
 
+        <service
+            android:name=".PairingNotificationService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Wireless debugging pairing helper notification with code input." />
+        </service>
+
         <!-- Auto-send / UI automation (user must enable in Accessibility settings) -->
         <service
             android:name=".AutomationAccessibilityService"
@@ -110,6 +124,19 @@
                 <action android:name="com.htc.intent.action.QUICKBOOT_POWERON" />
             </intent-filter>
         </receiver>
+
+        <!-- Shizuku provider (required for binder/API) -->
+        <provider
+            android:name="rikka.shizuku.ShizukuProvider"
+            android:authorities="com.antigem.automationhub.shizuku"
+            android:multiprocess="false"
+            android:enabled="true"
+            android:exported="true"
+            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+
+        <meta-data
+            android:name="moe.shizuku.client.V3_SUPPORT"
+            android:value="true" />
 
     </application>
 </manifest>

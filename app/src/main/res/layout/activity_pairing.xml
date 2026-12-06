@@ -14,6 +14,14 @@
         <Button android:id="@+id/btnOpenDev" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Developer Options" android:textAllCaps="false"/>
     </LinearLayout>
 
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnPairNotif" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Start pairing notification" android:textAllCaps="false"/>
+        <Button android:id="@+id/btnStopPairNotif" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Stop notification" android:textAllCaps="false"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="#9AA8C3" android:textSize="12sp"
+        android:text="Pairing notification lets you type the 6-digit code (or PORT CODE) from notification while Wireless Debugging screen is open."/>
+
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Pairing (pairing code)" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>
     <EditText android:id="@+id/pairHost" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pair host:port (e.g. 127.0.0.1:37123)" android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:background="#20242E" android:padding="10dp" android:layout_marginTop="6dp"/>
     <EditText android:id="@+id/pairCode" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Pairing code (6 digits)" android:inputType="number" android:textColor="#F3F4F6" android:textColorHint="#7B8496" android:background="#20242E" android:padding="10dp" android:layout_marginTop="6dp"/>
@@ -27,6 +35,13 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
         <Button android:id="@+id/btnConnect" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Connect" android:textAllCaps="false"/>
         <Button android:id="@+id/btnDevices" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="adb devices" android:textAllCaps="false"/>
+    </LinearLayout>
+
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Shizuku (optional)" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>
+    <TextView android:id="@+id/shizukuStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="#9AA8C3" android:textSize="12sp" android:text="Shizuku status: checking..."/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="8dp">
+        <Button android:id="@+id/btnShizukuOpen" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Open/Install Shizuku" android:textAllCaps="false"/>
+        <Button android:id="@+id/btnShizukuMode" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp" android:text="Use Shizuku mode" android:textAllCaps="false"/>
     </LinearLayout>
 
     <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Manual adb command" android:textColor="#F3F4F6" android:textStyle="bold" android:layout_marginTop="16dp"/>

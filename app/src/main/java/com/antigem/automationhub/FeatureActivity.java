@@ -107,7 +107,7 @@ public class FeatureActivity extends Activity {
 
     private void buildPermissions(LinearLayout root) {
         title(root, "Permissions & Setup");
-        body(root, "Required for your requested flow: Contacts + Overlay + Accessibility + Notifications. Battery optimization off helps bubble stay alive.");
+        body(root, "Required for your requested flow: Contacts + Overlay + Accessibility + Notifications. Battery optimization off helps bubble stay alive.\n\nPairing: Wireless Debugging must be ON. Tap Wireless Debugging/Pairing screen, use Pair device with pairing code, then Connect.");
         addBtn(root, "Allow Contacts / Phone / Notifications", new View.OnClickListener() { @Override public void onClick(View v) {
             if (android.os.Build.VERSION.SDK_INT >= 23) requestPermissions(new String[]{android.Manifest.permission.READ_CONTACTS, android.Manifest.permission.CALL_PHONE, android.Manifest.permission.POST_NOTIFICATIONS}, 101);
         }});

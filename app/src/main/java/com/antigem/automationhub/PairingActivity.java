@@ -34,6 +34,9 @@ public class PairingActivity extends Activity {
         pairCode.setText(AppStore.getRule(this, "pair_code", ""));
         connectHost.setText(AppStore.getRule(this, "connect_host", ""));
         adbCmd.setText(AppStore.getRule(this, "adb_cmd", "devices"));
+        append("Detected adb: " + resolveAdb());
+        append("Use Wireless Debugging -> Pair device with pairing code. Enter host:port + code, tap Pair. Then enter connect host:port and tap Connect.");
+        updateShizukuStatus();
 
         findViewById(R.id.btnOpenWireless).setOnClickListener(new View.OnClickListener() {
             @Override public void onClick(View v) { openWirelessDebugging(); }
@@ -86,6 +89,67 @@ public class PairingActivity extends Activity {
                 append("Copied: " + cmd);
             }
         });
+
+        findViewById(R.id.btnPairNotif).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                AppStore.setRule(PairingActivity.this, "pair_host", pairHost.getText().toString().trim());
+                AppStore.setRule(PairingActivity.this, "pair_code", pairCode.getText().toString().trim());
+                AppStore.setRule(PairingActivity.this, "connect_host", connectHost.getText().toString().trim());
+                Intent i = new Intent(PairingActivity.this, PairingNotificationService.class);
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) startForegroundService(i); else startService(i);
+                append("Pairing notification started. Open Wireless Debugging -> Pair device with pairing code, then type code in notification (or PORT CODE).");
+            }
+        });
+        findViewById(R.id.btnStopPairNotif).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                stopService(new Intent(PairingActivity.this, PairingNotificationService.class));
+                append("Pairing notification stopped.");
+            }
+        });
+        findViewById(R.id.btnShizukuOpen).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) { openShizuku(); }
+        });
+        findViewById(R.id.btnShizukuMode).setOnClickListener(new View.OnClickListener() {
+            @Override public void onClick(View v) {
+                AppStore.setRule(PairingActivity.this, "exec_mode", "shizuku");
+                if (!ShizukuBridge.hasPermission()) {
+                    ShizukuBridge.requestPermission(1001);
+                    append("Requested Shizuku permission. Grant it in Shizuku prompt, then try again.");
+                } else {
+                    append("Shizuku permission granted. Mode saved: shizuku.");
+                }
+                updateShizukuStatus();
+            }
+        });
+    }
+
+    @Override protected void onResume() {
+        super.onResume();
+        updateShizukuStatus();
+    }
+
+    private void updateShizukuStatus() {
+        TextView t = findViewById(R.id.shizukuStatus);
+        boolean installed = isPackageInstalled("moe.shizuku.privileged.api");
+        String mode = AppStore.getRule(this, "exec_mode", "adb");
+        String sh = "n/a";
+        try { sh = ShizukuBridge.status(this); } catch (Throwable e) { sh = "error: " + e.getMessage(); }
+        t.setText("Mode: " + mode + "\nShizuku: " + sh);
+    }
+
+    private boolean isPackageInstalled(String pkg) {
+        try { getPackageManager().getPackageInfo(pkg, 0); return true; } catch (Exception e) { return false; }
+    }
+
+    private void openShizuku() {
+        try {
+            Intent launch = getPackageManager().getLaunchIntentForPackage("moe.shizuku.privileged.api");
+            if (launch != null) { startActivity(launch); append("Opened Shizuku."); return; }
+        } catch (Exception ignored) {}
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://shizuku.rikka.app/download/")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            append("Opened Shizuku download page.");
+        } catch (Exception e) { append("Cannot open Shizuku: " + e.getMessage()); }
     }
 
     private void openWirelessDebugging() {
@@ -102,13 +166,51 @@ public class PairingActivity extends Activity {
         } catch (Exception e) { append("Cannot open: " + e.getMessage()); }
     }
 
+    private String resolveAdb() {
+        String[] candidates = new String[]{
+                AppStore.getRule(this, "adb_path", "").trim(),
+                "/data/user/0/ai.antigem/files/usr/bin/adb",
+                "/data/data/com.termux/files/usr/bin/adb",
+                "/system/bin/adb",
+                "/system/xbin/adb",
+                "adb"
+        };
+        for (String c : candidates) {
+            if (c == null || c.isEmpty()) continue;
+            try {
+                java.io.File f = new java.io.File(c);
+                if (f.exists() && f.canExecute()) return f.getAbsolutePath();
+            } catch (Exception ignored) {}
+            if (!c.contains("/")) return c;
+        }
+        return "adb";
+    }
+
     private void runAdb(final String[] cmd, final String label) {
-        append(label + "\n$ " + join(cmd));
+        final String[] fixed = cmd.clone();
+        if (fixed.length > 0 && "adb".equals(fixed[0])) fixed[0] = resolveAdb();
+        append(label + "\n$ " + join(fixed));
         ex.execute(new Runnable() {
             @Override public void run() {
                 try {
-                    ProcessBuilder pb = new ProcessBuilder(cmd);
+                    // If mode is shizuku and permission granted, try Shizuku shell for adb command
+                    String mode = AppStore.getRule(PairingActivity.this, "exec_mode", "adb");
+                    if ("shizuku".equals(mode) && ShizukuBridge.hasPermission()) {
+                        String shellCmd = join(fixed);
+                        ShizukuBridge.CmdResult sr = ShizukuBridge.exec(shellCmd, 30);
+                        final String msg = "[shizuku] " + sr.output;
+                        AppStore.log(PairingActivity.this, "SHIZUKU: " + shellCmd + " => " + msg);
+                        runOnUiThread(new Runnable() { @Override public void run() { append(msg); } });
+                        if (sr.ok || (sr.output != null && !sr.output.toLowerCase().contains("not found"))) return;
+                        // fall through to local adb if shizuku couldn't run adb binary
+                    }
+
+                    ProcessBuilder pb = new ProcessBuilder(fixed);
                     pb.redirectErrorStream(true);
+                    java.util.Map<String,String> env = pb.environment();
+                    String path = env.get("PATH");
+                    String extra = "/data/user/0/ai.antigem/files/usr/bin:/data/data/com.termux/files/usr/bin";
+                    env.put("PATH", extra + (path == null ? "" : ":" + path));
                     Process p = pb.start();
                     BufferedReader br = new BufferedReader(new InputStreamReader(p.getInputStream()));
                     final StringBuilder sb = new StringBuilder();
@@ -116,11 +218,11 @@ public class PairingActivity extends Activity {
                     while ((line = br.readLine()) != null) { sb.append(line).append("\n"); }
                     int code = p.waitFor();
                     final String msg = sb.toString().trim() + "\n(exit " + code + ")";
-                    AppStore.log(PairingActivity.this, "ADB: " + join(cmd) + " => " + msg);
+                    AppStore.log(PairingActivity.this, "ADB: " + join(fixed) + " => " + msg);
                     runOnUiThread(new Runnable() { @Override public void run() { append(msg); } });
                 } catch (final Exception e) {
                     runOnUiThread(new Runnable() { @Override public void run() {
-                        append("ADB failed: " + e.getMessage() + "\nTip: install android-tools (adb) or use Shizuku. You can still open Wireless Debugging screen and pair manually from a PC.");
+                        append("ADB failed: " + e.getMessage() + "\nDetected adb path: " + resolveAdb() + "\nTip: install/start Shizuku and grant permission, or pair via Termux/PC: adb pair HOST:PORT CODE ; adb connect HOST:PORT.");
                     }});
                 }
             }
